@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingressos – Zé Neto & Cristiano e Deboxe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0b12;color:#f5f1ea;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+.band{padding:4.5rem 1.25rem}
+.wrap{max-width:960px;margin:0 auto}
+.alt{background:#15111c}
+.center{text-align:center}
+.eyebrow{color:#f5b335;text-transform:uppercase;letter-spacing:.15em;font-weight:700;font-size:.85rem;margin:0 0 .5rem}
+h1,h2,h3{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;line-height:1.05;margin:0 0 1rem}
+h1{font-size:clamp(2.4rem,7vw,4.5rem)}
+h2{font-size:2rem}
+.lede{font-size:1.2rem;color:#d6cfe0;max-width:600px}
+.muted{color:#b9b0c4}
+.btn{display:inline-block;background:#f5b335;color:#1a1206;font-weight:800;text-decoration:none;border:0;border-radius:999px;padding:.95rem 1.8rem;font-size:1.05rem;cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+#ingressos{display:none}
+#ingressos.show{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.ticket{border:2px dashed #f5b335;border-radius:16px;padding:1.6rem;background:#1a1622;display:flex;flex-direction:column;gap:.7rem}
+.ticket h3{font-size:1.8rem;margin:0}
+.tag{color:#f5b335;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
+.ticket .btn{margin-top:auto}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <p class="eyebrow">Ingressos oficiais</p>
+  <h1>Os maiores shows estão aqui</h1>
+  <p class="lede">Zé Neto & Cristiano e Deboxe. Garanta seu ingresso em poucos cliques.</p>
+  <button class="btn" id="abrir">Comprar ingresso</button>
+</div></header>
+
+<section class="band alt" id="ingressos"><div class="wrap">
+  <h2>Escolha seu show</h2>
+  <div class="grid">
+    <div class="ticket">
+      <span class="tag">Sertanejo</span>
+      <h3>Zé Neto & Cristiano</h3>
+      <p class="muted">Pagamento seguro via Kiwify. Após a compra, o ingresso chega no seu e-mail.</p>
+      <a class="btn" href="https://pay.kiwify.com.br/iRNJQbo">Comprar ingresso</a>
+    </div>
+    <div class="ticket">
+      <span class="tag">Show</span>
+      <h3>Deboxe</h3>
+      <p class="muted">Pagamento seguro via Kiwify. Após a compra, o ingresso chega no seu e-mail.</p>
+      <a class="btn" href="https://pay.kiwify.com.br/xxrkKNK">Comprar ingresso</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band center"><div class="wrap">
+  <h2>Dúvidas?</h2>
+  <p class="muted">O pagamento é feito na página da Kiwify, por Pix, cartão ou boleto, conforme as opções disponíveis.</p>
+</div></section>
+
+<script>
+document.getElementById('abrir').addEventListener('click',function(){
+  var s=document.getElementById('ingressos');s.classList.add('show');s.scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
