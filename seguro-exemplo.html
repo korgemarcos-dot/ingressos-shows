@@ -1,1 +1,203 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguro Paga – proposta e painel (exemplo)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f5;color:#1c1a17;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:2rem 1.25rem}
+.eyebrow{color:#0f5f4a;text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:.8rem;margin:0 0 .5rem}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.15;margin:0 0 .6rem}
+h1.t{font-size:1.35rem;margin:2rem 0 .8rem}
+.lede{font-size:1.1rem;color:#57514a;max-width:640px}
+.aviso{border:1px solid #e2ddd4;border-left:4px solid #d98b1f;border-radius:8px;padding:.9rem 1.1rem;background:#fffdf8;color:#57514a;font-size:.95rem;margin:1.5rem 0}
+.topo{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0}
+button{font:inherit;cursor:pointer}
+.btn{border-radius:999px;padding:.7rem 1.3rem;border:1px solid #cfc8bd;background:#fff;font-weight:600}
+.btn-primary{background:#0f5f4a;color:#fff;border-color:#0f5f4a}
+.btn-danger{background:#fff;color:#a12f2f;border-color:#e0b4b4;font-weight:600}
+label{display:block;margin-bottom:.9rem;font-weight:600}
+input,select{display:block;width:100%;margin-top:.3rem;padding:.7rem .8rem;border:1px solid #cfc8bd;border-radius:8px;font:inherit;background:#fff;font-weight:400}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.9rem;margin:1rem 0 1.5rem}
+.kpi{border:1px solid #e2ddd4;border-radius:12px;padding:.9rem;background:#fff}
+.kpi-label{color:#7a7168;font-size:.85rem}
+.kpi-value{font-size:1.7rem;font-weight:800;line-height:1.1}
+.bloco{border:1px solid #e2ddd4;border-radius:14px;padding:1.2rem;background:#fff;margin-bottom:1.5rem}
+.badge{display:inline-block;background:#eef2f0;color:#0f5f4a;border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.65rem .6rem;border-bottom:1px solid #ece7df;white-space:nowrap}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:#7a7168}
+.scroll{overflow-x:auto}
+.num{text-align:right}
+.vazio{color:#7a7168;font-style:italic}
+.status{color:#0f5f4a;font-weight:600;min-height:1.4rem}
+.linha{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Seguro Paga</p>
+  <h1>Proposta e painel — página de exemplo</h1>
+  <p class="lede">Preencha a proposta e ela aparece na lista abaixo, na mesma tela. Tudo fica só no seu navegador e some ao recarregar. Nomes, placas e valores são fictícios.</p>
+
+  <div class="topo">
+    <button class="btn btn-primary" id="ir-proposta">Fazer proposta</button>
+    <button class="btn" id="ir-painel">Ver painel</button>
+  </div>
+
+  <div class="aviso">Esta página não guarda nada em servidor nem envia dados a ninguém. Não existe campo de cartão: aqui entram apenas os dados da proposta.</div>
+
+  <section id="proposta">
+    <h1 class="t">Nova proposta</h1>
+    <label>Nome completo<input id="nome" placeholder="Ex.: Maria Silva" autocomplete="off"></label>
+    <label>CPF<input id="cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off"></label>
+    <label>Veículo<input id="veiculo" placeholder="Ex.: Fiat Argo, 2021" autocomplete="off"></label>
+    <label>Placa<input id="placa" placeholder="ABC1D23" autocomplete="off"></label>
+    <label>Plano
+      <select id="plano">
+        <option value="89">Essencial — R$ 89/mês</option>
+        <option value="149" selected>Completo — R$ 149/mês</option>
+        <option value="219">Premium — R$ 219/mês</option>
+      </select>
+    </label>
+    <div class="topo">
+      <button class="btn btn-primary" id="enviar">Enviar proposta</button>
+      <button class="btn" id="limpar">Limpar campos</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <section id="painel">
+    <h1 class="t">Painel de propostas</h1>
+    <div class="grid4">
+      <div class="kpi"><div class="kpi-label">Propostas</div><div class="kpi-value" id="k-total">0</div></div>
+      <div class="kpi"><div class="kpi-label">Aguardando</div><div class="kpi-value" id="k-aguardando">0</div></div>
+      <div class="kpi"><div class="kpi-label">Aprovadas</div><div class="kpi-value" id="k-aprovadas">0</div></div>
+      <div class="kpi"><div class="kpi-label">Recusadas</div><div class="kpi-value" id="k-recusadas">0</div></div>
+    </div>
+
+    <div class="bloco">
+      <strong>Proposta 1031 — exemplo pronto</strong>
+      <p>Ana Carolina Ribeiro · CPF 345.678.901-23 · Hyundai HB20, 2022 · placa GHI7J89 · Premium · R$ 219/mês</p>
+      <div class="linha">
+        <span class="badge" id="b-1031">Aguardando análise</span>
+        <button class="btn btn-primary" data-aprovar="1031">Aprovar</button>
+        <button class="btn btn-danger" data-recusar="1031">Recusar</button>
+      </div>
+    </div>
+
+    <h1 class="t">Propostas recebidas</h1>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Nº</th><th>Nome</th><th>CPF</th><th>Veículo</th><th>Placa</th><th>Plano</th><th>Valor</th><th>Status</th></tr></thead>
+        <tbody id="corpo"></tbody>
+      </table>
+    </div>
+    <p class="vazio" id="vazio">Nenhuma proposta ainda. Preencha o formulário acima e ela aparece aqui.</p>
+    <p class="status" id="status-painel" role="status"></p>
+  </section>
+</div>
+
+<script>
+const propostas = [
+  {n:"Ana Carolina Ribeiro", cpf:"345.678.901-23", veiculo:"Hyundai HB20, 2022", placa:"GHI7J89", plano:"Premium", valor:219, status:"Aguardando análise", num:1031},
+  {n:"Carlos Eduardo Alves", cpf:"456.789.012-34", veiculo:"Toyota Corolla, 2020", placa:"JKL0M12", plano:"Completo", valor:149, status:"Aprovada", num:1030},
+  {n:"Fernanda Nogueira", cpf:"567.890.123-45", veiculo:"Jeep Renegade, 2019", placa:"MNO3P45", plano:"Completo", valor:149, status:"Recusada", num:1029}
+];
+let proximo = 1032;
+
+const campos = {
+  nome: document.getElementById("nome"),
+  cpf: document.getElementById("cpf"),
+  veiculo: document.getElementById("veiculo"),
+  placa: document.getElementById("placa"),
+  plano: document.getElementById("plano")
+};
+const corpo = document.getElementById("corpo");
+const vazio = document.getElementById("vazio");
+const status = document.getElementById("status");
+const statusPainel = document.getElementById("status-painel");
+
+function desenhar(){
+  corpo.innerHTML = "";
+  propostas.forEach(function(p){
+    const tr = document.createElement("tr");
+    tr.innerHTML = "<td>"+p.num+"</td><td>"+p.n+"</td><td>"+p.cpf+"</td><td>"+p.veiculo+"</td><td>"+p.placa+"</td><td>"+p.plano+"</td><td class='num'>R$ "+p.valor+"</td><td><span class='badge'>"+p.status+"</span></td>";
+    corpo.appendChild(tr);
+  });
+  vazio.hidden = propostas.length > 0;
+  atualizarKpis();
+  atualizarExemplo();
+}
+
+function atualizarKpis(){
+  function conta(s){ return propostas.filter(function(p){ return p.status === s; }).length; }
+  document.getElementById("k-total").textContent = propostas.length;
+  document.getElementById("k-aguardando").textContent = conta("Aguardando análise");
+  document.getElementById("k-aprovadas").textContent = conta("Aprovada");
+  document.getElementById("k-recusadas").textContent = conta("Recusada");
+}
+
+function atualizarExemplo(){
+  const p = propostas.find(function(x){ return x.num === 1031; });
+  const b = document.getElementById("b-1031");
+  if(b && p) b.textContent = p.status;
+}
+
+document.getElementById("enviar").addEventListener("click", function(){
+  function v(k){ return campos[k].value.trim(); }
+  if(!v("nome") || !v("cpf") || !v("veiculo") || !v("placa")){
+    status.textContent = "Preencha nome, CPF, veículo e placa para enviar a proposta.";
+    return;
+  }
+  const opt = campos.plano.options[campos.plano.selectedIndex];
+  propostas.unshift({
+    n: v("nome"),
+    cpf: v("cpf"),
+    veiculo: v("veiculo"),
+    placa: v("placa").toUpperCase(),
+    plano: opt.text.split(" — ")[0],
+    valor: Number(campos.plano.value),
+    status: "Aguardando análise",
+    num: proximo++
+  });
+  desenhar();
+  ["nome","cpf","veiculo","placa"].forEach(function(k){ campos[k].value = ""; });
+  status.textContent = "Proposta enviada. Ela aparece no painel abaixo.";
+  document.getElementById("painel").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("limpar").addEventListener("click", function(){
+  ["nome","cpf","veiculo","placa"].forEach(function(k){ campos[k].value = ""; });
+  status.textContent = "";
+});
+
+document.querySelectorAll("[data-aprovar]").forEach(function(b){
+  b.addEventListener("click", function(){
+    const num = Number(b.getAttribute("data-aprovar"));
+    const p = propostas.find(function(x){ return x.num === num; });
+    if(p) p.status = "Aprovada";
+    desenhar();
+    statusPainel.textContent = "Proposta " + num + " marcada como aprovada.";
+  });
+});
+
+document.querySelectorAll("[data-recusar]").forEach(function(b){
+  b.addEventListener("click", function(){
+    const num = Number(b.getAttribute("data-recusar"));
+    const p = propostas.find(function(x){ return x.num === num; });
+    if(p) p.status = "Recusada";
+    desenhar();
+    statusPainel.textContent = "Proposta " + num + " marcada como recusada.";
+  });
+});
+
+document.getElementById("ir-proposta").addEventListener("click", function(){ document.getElementById("proposta").scrollIntoView({behavior:"smooth"}); });
+document.getElementById("ir-painel").addEventListener("click", function(){ document.getElementById("painel").scrollIntoView({behavior:"smooth"}); });
+
+desenhar();
+</script>
+</body>
+</html>
